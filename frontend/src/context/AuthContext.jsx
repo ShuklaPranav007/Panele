@@ -11,7 +11,6 @@ export const AuthProvider = ({ children }) => {
 
   const API = "http://localhost:5000/api/auth";
 
-  // Auto-load user if token exists
   useEffect(() => {
     if (token) {
       fetchMe();

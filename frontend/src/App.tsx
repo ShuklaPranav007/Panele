@@ -14,41 +14,44 @@ import Mypages from "./pages/Mypages";
 import PageDetails from "./pages/PageDetails";
 import Pages from "./pages/Pages";
 import About from "./pages/About";
+import { Navbar } from "./components/Navbar";
 
 // Auth
 import { AuthProvider, useAuth } from "./context/AuthContext";
-import Signin from "./pages/Signin";
-import Signup from "./pages/Signup";
+import Signin from "./pages/Signin";   // ✅ matches Signin.jsx
+import Signup from "./pages/SignUp";   // ✅ matches SignUp.jsx (capital U)
 
 const queryClient = new QueryClient();
 
-// Protected Route wrapper
 const PrivateRoute = ({ children }: { children: React.ReactNode }) => {
   const { user, token } = useAuth();
   return user || token ? <>{children}</> : <Navigate to="/signin" />;
 };
 
 const AppRoutes = () => (
-  <Routes>
-    {/* ── Existing Routes (unchanged) ── */}
-    <Route path="/"               element={<Index />} />
-    <Route path="/components"     element={<ComponentsPage />} />
-    <Route path="/components/:id" element={<ComponentDetailPage />} />
-    <Route path="/templates"      element={<TemplatesPage />} />
-    <Route path="/templates/:id"  element={<TemplateDetailPage />} />
-    <Route path="/hero"           element={<Hero />} />
-    <Route path="/mypages"        element={<Mypages />} />
-    <Route path="/pages/:id"      element={<PageDetails />} />
-    <Route path="/pages"          element={<Pages />} />
-    <Route path="/about"          element={<About />} />
+  <>
+    <Navbar />
+    <Routes>
+      {/* ── Existing Routes ── */}
+      <Route path="/"               element={<Index />} />
+      <Route path="/components"     element={<ComponentsPage />} />
+      <Route path="/components/:id" element={<ComponentDetailPage />} />
+      <Route path="/templates"      element={<TemplatesPage />} />
+      <Route path="/templates/:id"  element={<TemplateDetailPage />} />
+      <Route path="/hero"           element={<Hero />} />
+      <Route path="/mypages"        element={<Mypages />} />
+      <Route path="/pages/:id"      element={<PageDetails />} />
+      <Route path="/pages"          element={<Pages />} />
+      <Route path="/about"          element={<About />} />
 
-    {/* ── New Auth Routes ── */}
-    <Route path="/signin"         element={<Signin />} />
-    <Route path="/signup"         element={<Signup />} />
-    
-    {/* ── 404 (keep at bottom) ── */}
-    <Route path="*"               element={<NotFound />} />
-  </Routes>
+      {/* ── Auth Routes ── */}
+      <Route path="/signin"         element={<Signin />} />
+      <Route path="/signup"         element={<Signup />} />
+
+      {/* ── 404 ── */}
+      <Route path="*"               element={<NotFound />} />
+    </Routes>
+  </>
 );
 
 const App = () => (
